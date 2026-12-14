@@ -1,0 +1,32 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate marketplace and plugins
+        run: npx -y @anthropic-ai/claude-code plugin validate .
+      - name: Check skill frontmatter
+        run: python3 scripts/check_skills.py --self-test && python3 scripts/check_skills.py
+      - name: Require a version bump for every changed plugin
+        if: github.event_name == 'pull_request'
+        run: |
+          base="origin/${{ github.base_ref }}"
+          fail=0
+          for p in $(git diff --name-only "$base"...HEAD -- plugins | cut -d/ -f2 | sort -u); do
+            [ -f "plugins/$p/.claude-plugin/plugin.json" ] || continue
+            old=$(git show "$base:plugins/$p/.claude-plugin/plugin.json" 2>/dev/null | jq -r .version)
+            new=$(jq -r .version "plugins/$p/.claude-plugin/plugin.json")
+            if [ "$old" = "$new" ]; then echo "::error::plugin '$p' changed but version is still $new"; fail=1; fi
+          done
+          exit $fail

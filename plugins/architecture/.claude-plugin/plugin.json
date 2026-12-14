@@ -1,0 +1,9 @@
+{
+  "name": "architecture",
+  "version": "0.1.0",
+  "description": "Planning, requirements and design interviews.",
+  "author": {
+    "name": "DoomyMarck"
+  },
+  "license": "MIT"
+}

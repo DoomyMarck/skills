@@ -1,0 +1,29 @@
+{
+  "name": "doomymarck",
+  "owner": {
+    "name": "DoomyMarck"
+  },
+  "description": "Personal Claude Code skills, grouped by kind and continuously improved.",
+  "plugins": [
+    {
+      "name": "programming",
+      "source": "./plugins/programming",
+      "description": "Code review, pull requests and retrospectives."
+    },
+    {
+      "name": "architecture",
+      "source": "./plugins/architecture",
+      "description": "Planning, requirements and design interviews."
+    },
+    {
+      "name": "learning",
+      "source": "./plugins/learning",
+      "description": "Tutoring and structured study."
+    },
+    {
+      "name": "media",
+      "source": "./plugins/media",
+      "description": "Working with video, audio and images."
+    }
+  ]
+}
