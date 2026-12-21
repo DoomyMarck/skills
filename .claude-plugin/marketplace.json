@@ -24,6 +24,34 @@
       "name": "media",
       "source": "./plugins/media",
       "description": "Working with video, audio and images."
+    },
+    {
+      "name": "payments",
+      "source": "./plugins/payments",
+      "description": "Stripe, Stripe Connect and Metronome integration."
+    },
+    {
+      "name": "growth",
+      "source": "./plugins/growth",
+      "description": "Competitor and marketing research."
+    },
+    {
+      "name": "frontend",
+      "source": "./plugins/frontend",
+      "description": "Website design and frontend image direction."
+    },
+    {
+      "name": "apple-design",
+      "description": "UI/UX review against Apple's Human Interface Guidelines (installed from upstream).",
+      "source": {
+        "source": "github",
+        "repo": "dickwu/apple-design-skill",
+        "sha": "f281249818d4ea8bf406dd85c7ba51387bd7da5f"
+      },
+      "strict": false,
+      "skills": [
+        "./"
+      ]
     }
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "description": "Website design and frontend image direction.",
+  "author": {
+    "name": "DoomyMarck"
+  },
+  "license": "MIT"
+}

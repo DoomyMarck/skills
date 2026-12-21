@@ -10,9 +10,13 @@ format so other agents can be added later without copies.
 | Plugin | What it holds |
 |---|---|
 | `programming` | Code review, pull requests and retrospectives |
-| `architecture` | Planning, requirements and design interviews |
+| `architecture` | Planning, requirements, design interviews and codebase design |
 | `learning` | Tutoring and structured study |
 | `media` | Working with video, audio and images |
+| `payments` | Stripe, Stripe Connect and Metronome integration |
+| `growth` | Competitor and marketing research |
+| `frontend` | Website design and frontend image direction |
+| `apple-design` | Apple HIG review, installed from upstream at a pinned commit |
 
 ## Use it in a project
 
@@ -45,7 +49,21 @@ runs, and on first use asks for the missing values and creates it.
   frontmatter. If they still contain text from the original, the original
   `LICENSE` sits next to the `SKILL.md`.
 - Every change to a plugin bumps its `version` in `.claude-plugin/plugin.json`
-  (semver); CI enforces it. Projects follow `main`.
+  (semver); CI enforces it. Projects pin a commit: set `ref` to its full SHA in
+  the marketplace `source` (Claude Code 2.1.324 or later).
+
+## Unmodified third-party skills
+
+Copied as published, each with its `LICENSE`. Update by copying a newer upstream
+commit, not by editing here.
+
+| Skills | Source |
+|---|---|
+| `payments:*` | `stripe/ai` (MIT) |
+| `growth:reverse-engineer-marketing` | `coreyhaines31/marketingskills` (MIT) |
+| `frontend:design-taste-frontend` | `Leonxlnx/taste-skill` (MIT; bundled assets keep their own credits) |
+| `frontend:imagegen-frontend-web` | `Leonxlnx/imagegen-skills` (MIT) |
+| `architecture:codebase-design`, `architecture:improve-codebase-architecture` | `mattpocock/skills@de544d8` (MIT) |
 
 ## Recommended third-party skills
 
@@ -56,7 +74,6 @@ Used as-is, installed from their own source rather than copied here:
 | Engineering workflow (grilling, PRD, TDD…) | `mattpocock/skills` |
 | SEO suite | `AgriciDaniel/claude-seo` (plugin marketplace) |
 | Azure | `npx skills add microsoft/azure-skills` |
-| Frontend taste | `npx skills add Leonxlnx/taste-skill` |
 
 ## License
 
