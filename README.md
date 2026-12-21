@@ -48,9 +48,10 @@ runs, and on first use asks for the missing values and creates it.
 - Skills based on someone else's work carry `origin: <url>@<commit>` in their
   frontmatter. If they still contain text from the original, the original
   `LICENSE` sits next to the `SKILL.md`.
-- Every change to a plugin bumps its `version` in `.claude-plugin/plugin.json`
-  (semver); CI enforces it. Projects pin a commit: set `ref` to its full SHA in
-  the marketplace `source` (Claude Code 2.1.324 or later).
+- No `version` in any `plugin.json` or marketplace entry, so Claude Code takes the
+  git commit SHA as the version and cache key; CI enforces it. Projects pin a
+  commit: set `ref` to its full SHA in the marketplace `source` (Claude Code
+  2.1.324 or later).
 
 ## Unmodified third-party skills
 

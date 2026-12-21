@@ -1,6 +1,5 @@
 {
   "name": "payments",
-  "version": "0.1.0",
   "description": "Stripe, Stripe Connect and Metronome integration.",
   "author": {
     "name": "DoomyMarck"
